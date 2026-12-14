@@ -1,0 +1,20 @@
+{
+  "name": "shopify-api-integrations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shopify Admin API, webhook and metafield integration demo",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "test": "node --test",
+    "sync": "node --env-file=.env src/sync-product-metafields.js",
+    "register-webhooks": "node --env-file=.env src/register-webhooks.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

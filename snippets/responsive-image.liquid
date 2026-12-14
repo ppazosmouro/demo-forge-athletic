@@ -1,0 +1,37 @@
+{%- comment -%}
+  Renders a responsive Shopify image with predictable loading behavior.
+
+  Usage:
+  {% render 'responsive-image',
+    image: product.featured_image,
+    img_class: 'product__image',
+    widths: '480, 768, 1024, 1440, 1800',
+    sizes: '(min-width: 990px) 50vw, 100vw',
+    loading: 'eager',
+    fetchpriority: 'high',
+    alt: product.title
+  %}
+{%- endcomment -%}
+
+{%- liquid
+  assign image_widths = widths | default: '480, 768, 1024, 1440, 1800'
+  assign image_sizes = sizes | default: '100vw'
+  assign image_loading = loading | default: 'lazy'
+  assign image_priority = fetchpriority | default: 'auto'
+  assign image_class = img_class | default: ''
+  assign image_alt = alt | default: image.alt
+-%}
+
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: 2000
+    | image_tag:
+      class: image_class,
+      loading: image_loading,
+      fetchpriority: image_priority,
+      widths: image_widths,
+      sizes: image_sizes,
+      alt: image_alt
+  }}
+{%- endif -%}

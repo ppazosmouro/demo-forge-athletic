@@ -1,0 +1,72 @@
+{%- comment -%}
+  Organization structured data.
+
+  Adjust `settings.logo` and the social setting IDs to match your theme.
+  Usage:
+  {% render 'json-ld-organization' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign logo_url = ''
+  if settings.logo != blank
+    assign logo_url = settings.logo | image_url: width: 512 | prepend: 'https:'
+  endif
+
+  assign same_as = ''
+  assign separator = ''
+
+  if settings.social_instagram_link != blank
+    assign social_url = settings.social_instagram_link | json
+    assign same_as = same_as | append: separator | append: social_url
+    assign separator = ','
+  endif
+
+  if settings.social_facebook_link != blank
+    assign social_url = settings.social_facebook_link | json
+    assign same_as = same_as | append: separator | append: social_url
+    assign separator = ','
+  endif
+
+  if settings.social_youtube_link != blank
+    assign social_url = settings.social_youtube_link | json
+    assign same_as = same_as | append: separator | append: social_url
+    assign separator = ','
+  endif
+
+  if settings.social_linkedin_link != blank
+    assign social_url = settings.social_linkedin_link | json
+    assign same_as = same_as | append: separator | append: social_url
+    assign separator = ','
+  endif
+
+  if settings.social_x_link != blank
+    assign social_url = settings.social_x_link | json
+    assign same_as = same_as | append: separator | append: social_url
+    assign separator = ','
+  endif
+-%}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": {{ shop.url | append: '/#organization' | json }},
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | json }},
+    {%- if logo_url != blank -%}
+      "logo": {{ logo_url | json }},
+    {%- endif -%}
+    {%- if shop.description != blank -%}
+      {%- assign shop_description = shop.description | strip_html -%}
+      "description": {{ shop_description | json }},
+    {%- endif -%}
+    {%- if same_as != blank -%}
+      "sameAs": [{{ same_as }}],
+    {%- endif -%}
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "url": {{ shop.url | append: '/pages/contact' | json }}
+    }
+  }
+</script>

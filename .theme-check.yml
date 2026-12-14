@@ -1,0 +1,6 @@
+extends: theme-check:recommended
+
+# This repository is a kit of snippets to be rendered from a theme. The snippets
+# are documented in the README and are not referenced by a section in this repo.
+OrphanedSnippet:
+  enabled: false
